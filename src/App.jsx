@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
-import ParticleCanvas from './components/ParticleCanvas';
+import Aurora from './components/reactbits/Aurora';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import BentoHighlights from './components/BentoHighlights';
-import SkillsSection from './components/SkillsSection';
+import TimelineSection from './components/TimelineSection';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import ProjectsSection from './components/ProjectsSection';
+import AwardsSection from './components/AwardsSection';
+import SkillsSection from './components/SkillsSection';
+import LeadershipSection from './components/LeadershipSection';
 import ContactSection from './components/ContactSection';
 import ChatAssistant from './components/ChatAssistant';
 
 export default function App() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   useEffect(() => {
@@ -23,8 +25,8 @@ export default function App() {
   }, [isDark]);
 
   return (
-    <div className="bg-cyber-grid relative min-h-screen transition-colors duration-300">
-      <ParticleCanvas isDark={isDark} />
+    <div className="relative min-h-screen bg-white text-[#212529] transition-colors duration-300 dark:bg-[#070b14] dark:text-slate-100">
+      <Aurora />
 
       <Navbar
         isDark={isDark}
@@ -34,10 +36,12 @@ export default function App() {
 
       <main>
         <Hero onOpenChat={() => setIsChatOpen(true)} />
-        <BentoHighlights />
-        <SkillsSection />
+        <TimelineSection />
         <ExperienceTimeline />
         <ProjectsSection />
+        <AwardsSection />
+        <SkillsSection isDark={isDark} />
+        <LeadershipSection />
         <ContactSection />
       </main>
 

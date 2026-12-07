@@ -1,17 +1,8 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-} from 'lucide-react';
+import { Check, Copy, ExternalLink, Github, Linkedin, Send } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
+import BlurText from './reactbits/BlurText';
+import Magnet from './reactbits/Magnet';
 
 export default function ContactSection() {
   const [copiedField, setCopiedField] = useState('');
@@ -43,214 +34,185 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative z-10 px-4 pt-20 pb-28 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-500">
-            05 // Let&apos;s Connect
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
-            Get in <span className="text-gradient">Touch</span>
-          </h2>
-        </div>
+    <>
+      <section id="contact" className="relative z-10 mx-auto max-w-[1000px] px-4 pt-10 pb-16 sm:px-6">
+        <h2 className="section-heading">
+          <BlurText text="Contact & Profiles" delay={55} />
+        </h2>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Direct Contact Details */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="glass-panel flex flex-col justify-between rounded-3xl p-6 lg:col-span-5"
-          >
-            <div>
-              <h3 className="font-display text-xl font-bold">Direct Channels</h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Open to software engineering, React JS frontend, and embedded systems
-                opportunities or collaborations.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
-                  <div className="flex items-center gap-3 overflow-hidden">
-                    <Mail className="h-5 w-5 shrink-0 text-cyan-400" />
-                    <div className="truncate">
-                      <div className="text-[11px] font-mono text-slate-400">Email</div>
-                      <a
-                        href={`mailto:${resumeData.profile.email}`}
-                        className="truncate text-sm font-medium hover:text-cyan-400"
-                      >
-                        {resumeData.profile.email}
-                      </a>
-                    </div>
+        <div className="mt-5 grid gap-6 md:grid-cols-12">
+          {/* Left: Reference-style bordered Key-Value Contact Block + Profile Buttons */}
+          <div className="space-y-4 md:col-span-5">
+            <div className="divide-y divide-[#f1f3f5] rounded-md border border-[#dee2e6] bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0d1424]">
+              <div className="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#868e96]">
+                    Email
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => copyValue('email', resumeData.profile.email)}
-                    className="rounded-lg p-2 text-slate-400 hover:bg-slate-200/60 hover:text-cyan-500 dark:hover:bg-slate-800"
-                    aria-label="Copy email"
+                  <a
+                    href={`mailto:${resumeData.profile.email}`}
+                    className="text-sm font-medium text-[#005a9e] hover:underline dark:text-cyan-300"
                   >
-                    {copiedField === 'email' ? (
-                      <Check className="h-4 w-4 text-emerald-400" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </button>
+                    {resumeData.profile.email}
+                  </a>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => copyValue('email', resumeData.profile.email)}
+                  aria-label="Copy email"
+                  className="rounded p-1.5 text-[#868e96] hover:bg-[#f1f3f5] hover:text-[#0d3b6e] dark:hover:bg-slate-800"
+                >
+                  {copiedField === 'email' ? (
+                    <Check className="h-4 w-4 text-[#2e7d32]" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
 
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 shrink-0 text-emerald-400" />
-                    <div>
-                      <div className="text-[11px] font-mono text-slate-400">Phone</div>
-                      <a
-                        href={`tel:${resumeData.profile.phone}`}
-                        className="text-sm font-medium hover:text-emerald-400"
-                      >
-                        {resumeData.profile.phone}
-                      </a>
-                    </div>
+              <div className="flex items-center justify-between px-4 py-3">
+                <div>
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#868e96]">
+                    Mobile
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => copyValue('phone', resumeData.profile.phone)}
-                    className="rounded-lg p-2 text-slate-400 hover:bg-slate-200/60 hover:text-emerald-400 dark:hover:bg-slate-800"
-                    aria-label="Copy phone number"
+                  <a
+                    href={`tel:${resumeData.profile.phone}`}
+                    className="font-mono text-sm font-medium text-[#212529] hover:text-[#005a9e] dark:text-slate-100"
                   >
-                    {copiedField === 'phone' ? (
-                      <Check className="h-4 w-4 text-emerald-400" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </button>
+                    {resumeData.profile.phone}
+                  </a>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => copyValue('phone', resumeData.profile.phone)}
+                  aria-label="Copy phone"
+                  className="rounded p-1.5 text-[#868e96] hover:bg-[#f1f3f5] hover:text-[#0d3b6e] dark:hover:bg-slate-800"
+                >
+                  {copiedField === 'phone' ? (
+                    <Check className="h-4 w-4 text-[#2e7d32]" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
-                  <MapPin className="h-5 w-5 shrink-0 text-indigo-400" />
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-400">Location</div>
-                    <div className="text-sm font-medium">{resumeData.profile.location}</div>
-                  </div>
+              <div className="px-4 py-3">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#868e96]">
+                  Institution &amp; Location
+                </div>
+                <div className="text-sm text-[#343a40] dark:text-slate-300">
+                  PSG College of Technology, {resumeData.profile.location}
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               <a
                 href={resumeData.profile.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-xs font-semibold transition hover:border-cyan-400 dark:border-slate-800 dark:bg-slate-900"
+                className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
-                <Github className="h-4 w-4" />
+                <Github className="h-3.5 w-3.5" />
                 GitHub
               </a>
               <a
                 href={resumeData.profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-xs font-semibold transition hover:border-cyan-400 dark:border-slate-800 dark:bg-slate-900"
+                className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-3.5 w-3.5" />
                 LinkedIn
               </a>
               <a
                 href={resumeData.profile.blog}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-xs font-semibold transition hover:border-cyan-400 dark:border-slate-800 dark:bg-slate-900"
+                className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
-                <ExternalLink className="h-4 w-4" />
+                <ExternalLink className="h-3.5 w-3.5" />
                 Blogspot
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Quick Message Form */}
-          <motion.form
+          {/* Right: Direct Inquiry Form */}
+          <form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="glass-panel rounded-3xl p-6 lg:col-span-7"
+            className="rounded-md border border-[#dee2e6] bg-[#f8f9fa] p-5 dark:border-slate-800 dark:bg-[#0d1424] md:col-span-7"
           >
-            <h3 className="font-display text-xl font-bold">Send a Message</h3>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Compose an instant email directly to {resumeData.profile.email}.
+            <h3 className="font-serif text-lg font-semibold text-[#212529] dark:text-white">
+              Send a Direct Message
+            </h3>
+            <p className="mt-0.5 text-xs text-[#6c757d] dark:text-slate-400">
+              Composes an email directly to {resumeData.profile.email}.
             </p>
 
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block font-mono text-xs text-slate-500 dark:text-slate-400">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formState.name}
-                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  placeholder="Alex Mercer"
-                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm outline-none transition focus:border-cyan-400 dark:border-slate-800 dark:bg-slate-900/80"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block font-mono text-xs text-slate-500 dark:text-slate-400">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  value={formState.email}
-                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  placeholder="alex@company.com"
-                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-4 py-2.5 text-sm outline-none transition focus:border-cyan-400 dark:border-slate-800 dark:bg-slate-900/80"
-                />
-              </div>
-            </div>
-
-            <div className="mt-4">
-              <label className="mb-1.5 block font-mono text-xs text-slate-500 dark:text-slate-400">
-                Message
-              </label>
-              <textarea
-                rows={4}
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <input
+                type="text"
                 required
-                value={formState.message}
-                onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                placeholder="Hi Sharvesh, let's collaborate on a React or Embedded project..."
-                className="w-full resize-none rounded-xl border border-slate-200 bg-white/80 px-4 py-3 text-sm outline-none transition focus:border-cyan-400 dark:border-slate-800 dark:bg-slate-900/80"
+                value={formState.name}
+                onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                placeholder="Your Name"
+                className="rounded border border-[#dee2e6] bg-white px-3 py-2 text-sm outline-none focus:border-[#005a9e] dark:border-slate-700 dark:bg-slate-900"
+              />
+              <input
+                type="email"
+                value={formState.email}
+                onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                placeholder="Your Email"
+                className="rounded border border-[#dee2e6] bg-white px-3 py-2 text-sm outline-none focus:border-[#005a9e] dark:border-slate-700 dark:bg-slate-900"
               />
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <textarea
+              rows={3}
+              required
+              value={formState.message}
+              onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+              placeholder="Write your message..."
+              className="mt-3 w-full resize-none rounded border border-[#dee2e6] bg-white px-3 py-2 text-sm outline-none focus:border-[#005a9e] dark:border-slate-700 dark:bg-slate-900"
+            />
+
+            <div className="mt-3 flex items-center justify-between gap-3">
               {submitted ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2e7d32]">
                   <Check className="h-4 w-4" />
-                  Email client opened — thank you!
+                  Mail client opened!
                 </span>
               ) : (
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  Opens your default mail app pre-filled
+                <span className="text-xs text-[#868e96]">
+                  React + Vite + React Bits Portfolio
                 </span>
               )}
 
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-95"
-              >
-                <Send className="h-4 w-4" />
-                <span>Send Message</span>
-              </button>
+              <Magnet padding={20} magnetStrength={4}>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 rounded bg-[#0d3b6e] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#c7500a] dark:bg-cyan-600 dark:hover:bg-amber-600"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  Send Message
+                </button>
+              </Magnet>
             </div>
-          </motion.form>
+          </form>
         </div>
+      </section>
 
-        <footer className="mt-16 border-t border-slate-200/70 pt-8 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-          Built with React, Vite, Tailwind CSS &amp; Framer Motion • Portfolio of{' '}
-          <span className="font-semibold text-slate-800 dark:text-slate-200">
-            K Sharvesh
-          </span>
-        </footer>
-      </div>
-    </section>
+      {/* Full-width Reference Editorial Footer */}
+      <footer className="border-t border-[#dee2e6] bg-[#f8f9fa] py-6 text-center text-xs text-[#6c757d] dark:border-slate-800 dark:bg-[#070b14] dark:text-slate-400">
+        <div className="mx-auto max-w-[1000px] px-4">
+          <p className="font-medium text-[#343a40] dark:text-slate-200">
+            K Sharvesh • B.E. CSE, PSG College of Technology, Coimbatore
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-[#868e96]">
+            Built with React, Vite, Tailwind CSS, Framer Motion &amp; React Bits Animations
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }

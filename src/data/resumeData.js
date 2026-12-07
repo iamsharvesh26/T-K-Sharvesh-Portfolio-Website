@@ -2,14 +2,15 @@ export const resumeData = {
   profile: {
     name: 'K Sharvesh',
     initials: 'KS',
+    subtitle: 'B.E. Computer Science & Engineering, PSG College of Technology',
     tagline: 'Passionate Problem Solver | Content Creator',
     roles: [
       'Passionate Problem Solver',
-      'React JS Developer',
+      'React JS Frontend Developer',
       'Embedded Systems Builder',
       'Content Creator',
     ],
-    location: 'Coimbatore, India',
+    location: 'Coimbatore, Tamil Nadu, India',
     email: 'iamsharvesh26@gmail.com',
     phone: '+91 9750269616',
     blog: 'https://iamsharvesh26.blogspot.com',
@@ -19,32 +20,188 @@ export const resumeData = {
     github: 'https://github.com/iamsharvesh26',
     githubLabel: 'github.com/iamsharvesh26',
     summary:
-      'IT Diploma graduate (95.2%) and Best Outgoing Student Award recipient. Skilled in web development (React JS, HTML/CSS, JavaScript) and embedded systems (C, ATmega16).',
+      'IT Diploma graduate (95.2%, First Class with Distinction) and Best Outgoing Student Award recipient, currently pursuing Bachelor of Engineering in Computer Science & Engineering at PSG College of Technology, Coimbatore.',
+    secondaryBio:
+      'Skilled across modern frontend engineering (React JS, JavaScript, HTML5, CSS3, Git & GitHub) and embedded hardware systems (Embedded C, ATmega16 microcontroller GPIO interfacing), alongside Python, C, and Java. Proven contributor across AI legal-assistance UI, responsive internship portals, and award-winning autonomous last-mile robotics published in the IIP Book Series.',
   },
-  highlights: [
+  tickerItems: [
+    { label: 'Best Outgoing Student Award — PSG Polytechnic College', href: '#awards' },
+    { label: 'Published in IIP Book Series — Autonomous Delivery Robot', href: '#projects' },
+    { label: '95.2% First Class with Distinction — Diploma in IT', href: '#timeline' },
+    { label: 'Sattam AI — Android Legal Assistance App (2026)', href: '#projects' },
+    { label: 'React JS Developer Intern @ Bluekode Academy', href: '#internships' },
+    { label: 'Embedded Engineer Intern @ Embuzz Technologies (ATmega16)', href: '#internships' },
+  ],
+  kpiChips: [
     {
-      label: 'Diploma Score',
-      value: '95.2%',
-      subtext: 'First Class with Distinction',
-      accent: 'cyan',
+      label: 'Diploma in IT',
+      numValue: 95.2,
+      decimals: 1,
+      suffix: '%',
+      subtext: 'First Class w/ Distinction',
+      borderColor: 'border-t-[#005a9e]',
     },
     {
-      label: 'Internships',
-      value: '3',
-      subtext: 'Embedded C, React JS & Web Dev',
-      accent: 'indigo',
+      label: 'Industry Internships',
+      numValue: 3,
+      decimals: 0,
+      suffix: '',
+      subtext: 'React, Web & Embedded C',
+      borderColor: 'border-t-[#c7500a]',
     },
     {
       label: 'Flagship Projects',
-      value: '3',
-      subtext: 'AI Legal App, Portal & Autonomous Bot',
-      accent: 'emerald',
+      numValue: 3,
+      decimals: 0,
+      suffix: '',
+      subtext: 'AI, Web Portal & Robotics',
+      borderColor: 'border-t-[#2e7d32]',
+    },
+    {
+      label: 'Dept. Awards',
+      numValue: 2,
+      decimals: 0,
+      suffix: '×',
+      subtext: 'Best Student & Best Project',
+      borderColor: 'border-t-[#0d3b6e]',
+    },
+    {
+      label: 'B.E. CSE CGPA',
+      numValue: 6.31,
+      decimals: 2,
+      suffix: '',
+      subtext: 'PSG College of Technology',
+      borderColor: 'border-t-[#005a9e]',
     },
     {
       label: 'Publication',
-      value: 'IIP Book Series',
-      subtext: 'Best Final Year Project Award',
-      accent: 'amber',
+      textValue: 'IIP Series',
+      subtext: 'Book Chapter — Robotics',
+      borderColor: 'border-t-[#2e7d32]',
+    },
+    {
+      label: 'Hardware Core',
+      textValue: 'ATmega16',
+      subtext: 'Embedded C & GPIO',
+      borderColor: 'border-t-[#c7500a]',
+    },
+    {
+      label: 'Frontend Stack',
+      textValue: 'React JS',
+      subtext: 'JS, HTML5, CSS3 & Git',
+      borderColor: 'border-t-[#495057]',
+    },
+  ],
+  interests: [
+    'React JS & Component UI',
+    'Embedded C & ATmega16',
+    'Autonomous Robotics',
+    'Problem Solving',
+    'Technical Documentation',
+    'Content Creation',
+  ],
+  timelineByYear: [
+    {
+      year: '2026',
+      entries: [
+        {
+          date: '01/2026 – 04/2026',
+          badge: 'PROJECT',
+          highlight: true,
+          title: 'Sattam AI - Android Application',
+          detail:
+            'Designed the login interface and contributed technical documentation for an AI-based legal assistance application.',
+        },
+      ],
+    },
+    {
+      year: '2025',
+      entries: [
+        {
+          date: '07/2025 – 11/2025',
+          badge: 'PROJECT',
+          highlight: false,
+          title: 'Internship Portal Website',
+          detail:
+            'Developed responsive frontend pages and maintained project documentation to simplify internship application workflows.',
+        },
+      ],
+    },
+    {
+      year: '2024',
+      entries: [
+        {
+          date: '06/2024 – Present',
+          badge: 'EDUCATION',
+          highlight: true,
+          title: 'Joined B.E. CSE — PSG College of Technology, Coimbatore',
+          detail: 'CGPA: 6.31 • Active Volunteer in Tamil Mandram Club & CSE Association.',
+        },
+        {
+          date: '06/2024 – 08/2024',
+          badge: 'INTERNSHIP',
+          highlight: false,
+          title: 'React JS Developer Intern — Bluekode Academy, Coimbatore',
+          detail:
+            'Developed component-based frontend UI using React JS and improved responsive web design skills.',
+        },
+        {
+          date: '06/2024 – 08/2024',
+          badge: 'INTERNSHIP',
+          highlight: false,
+          title: 'Web Developer Intern — LeadPro Info Tech, Coimbatore',
+          detail:
+            'Built webpages with HTML, CSS, and JavaScript while strengthening debugging and frontend skills.',
+        },
+        {
+          date: '04/2024',
+          badge: 'AWARD',
+          highlight: true,
+          title: 'Graduated IT Diploma (95.2%) — Best Outgoing Student & Best Project',
+          detail:
+            'First Class with Distinction at PSG Polytechnic College; served as Secretary (Tamil Mandram) & Program Executive (IT Association).',
+        },
+      ],
+    },
+    {
+      year: '2023',
+      entries: [
+        {
+          date: '07/2023 – 04/2024',
+          badge: 'PUBLICATION',
+          highlight: true,
+          title: 'Autonomous Delivery Robot — Little Indian The Last Mile',
+          detail:
+            'Hardware integration & workflow documentation; won Best Project of the Department and published in IIP Book Series.',
+        },
+        {
+          date: '05/2023 – 06/2023',
+          badge: 'INTERNSHIP',
+          highlight: false,
+          title: 'Embedded Engineer Intern — Embuzz Technologies Pvt. Ltd.',
+          detail:
+            'Embedded C programming for GPIO interfacing, ATmega16 microcontroller fundamentals, and hardware testing.',
+        },
+      ],
+    },
+    {
+      year: '2022',
+      entries: [
+        {
+          date: '06/2022 – 04/2024',
+          badge: 'EDUCATION',
+          highlight: false,
+          title: 'Diploma in Information Technology — PSG Polytechnic College',
+          detail: 'Coimbatore • Graduated with 95.2% (First Class with Distinction).',
+        },
+        {
+          date: '05/2021 – 04/2022',
+          badge: 'EDUCATION',
+          highlight: false,
+          title: 'Secondary Education (12th, Computer Science) — 69%',
+          detail: 'Bharathi Vidya Bhavan Higher Secondary School, Erode.',
+        },
+      ],
     },
   ],
   skillCategories: [
@@ -52,7 +209,8 @@ export const resumeData = {
       id: 'web',
       title: 'Web Development',
       description: 'Building responsive, component-driven interfaces and modern frontend applications.',
-      accent: 'cyan',
+      color: '#005a9e',
+      share: 35,
       skills: [
         { name: 'React JS', level: 90, tag: 'Component UI' },
         { name: 'JavaScript', level: 88, tag: 'ES6+ & Logic' },
@@ -65,7 +223,8 @@ export const resumeData = {
       id: 'programming',
       title: 'Programming',
       description: 'Core algorithmic problem solving across procedural and object-oriented paradigms.',
-      accent: 'indigo',
+      color: '#0d3b6e',
+      share: 25,
       skills: [
         { name: 'C', level: 90, tag: 'Systems & Hardware' },
         { name: 'Python', level: 82, tag: 'Scripting & Problem Solving' },
@@ -76,7 +235,8 @@ export const resumeData = {
       id: 'embedded',
       title: 'Embedded Systems',
       description: 'Low-level hardware interfacing, firmware control, and autonomous robotics integration.',
-      accent: 'emerald',
+      color: '#2e7d32',
+      share: 22,
       skills: [
         { name: 'Embedded C', level: 88, tag: 'Firmware & GPIO' },
         { name: 'ATmega16 Interfacing', level: 86, tag: 'AVR Microcontroller' },
@@ -86,7 +246,8 @@ export const resumeData = {
       id: 'soft',
       title: 'Soft Skills & Leadership',
       description: 'Proven technical communication, documentation discipline, and student leadership.',
-      accent: 'amber',
+      color: '#c7500a',
+      share: 18,
       skills: [
         { name: 'Problem Solving', level: 95, tag: 'Core Strength' },
         { name: 'Technical Documentation', level: 92, tag: 'Project Workflows' },
@@ -104,10 +265,7 @@ export const resumeData = {
       period: '06/2024 – Present',
       metric: 'CGPA: 6.31',
       status: 'Ongoing',
-      highlights: [
-        'Volunteer | Tamil Mandram Club',
-        'Volunteer | CSE Association',
-      ],
+      highlights: ['Volunteer | Tamil Mandram Club', 'Volunteer | CSE Association'],
     },
     {
       id: 'diploma-it',
@@ -142,6 +300,7 @@ export const resumeData = {
       location: 'Coimbatore',
       period: '06/2024 – 08/2024',
       domain: 'Frontend / React',
+      accent: 'blue',
       bullets: [
         'Developed frontend UI components using React JS.',
         'Learned component-based web development architecture.',
@@ -156,6 +315,7 @@ export const resumeData = {
       location: 'Coimbatore',
       period: '06/2024 – 08/2024',
       domain: 'Web Fundamentals',
+      accent: 'orange',
       bullets: [
         'Learned fundamentals of modern web design.',
         'Built webpages using HTML, CSS, and JavaScript.',
@@ -170,6 +330,7 @@ export const resumeData = {
       location: 'Coimbatore',
       period: '05/2023 – 06/2023',
       domain: 'Embedded Hardware',
+      accent: 'green',
       bullets: [
         'Worked on Embedded C programming for GPIO interfacing.',
         'Learned ATmega16 microcontroller fundamentals.',
@@ -223,10 +384,52 @@ export const resumeData = {
       visualType: 'robot',
     },
   ],
+  awardsList: [
+    {
+      year: '2024',
+      title: 'Best Outgoing Student of Department',
+      org: 'PSG Polytechnic College, Coimbatore — Department of Information Technology',
+    },
+    {
+      year: '2024',
+      title: 'First Class with Distinction (95.2%)',
+      org: 'Diploma in Information Technology — PSG Polytechnic College',
+    },
+    {
+      year: '2024',
+      title: 'Best Final Year Project of Department',
+      org: 'Autonomous Delivery Robot — Little Indian The Last Mile',
+    },
+    {
+      year: '2024',
+      title: 'Published in IIP Book Series',
+      org: 'Autonomous Delivery Robot — Hardware Integration & Documentation',
+    },
+  ],
   awards: [
     'Best Outgoing Student of Department (PSG Polytechnic College)',
     'Best Final Year Project of Department (Autonomous Delivery Robot)',
     'First Class with Distinction — 95.2% IT Diploma',
     'Published in IIP Book Series (Little Indian The Last Mile)',
+  ],
+  leadershipRoles: [
+    {
+      role: 'Volunteer',
+      org: 'Tamil Mandram Club & CSE Association',
+      institution: 'PSG College of Technology, Coimbatore',
+      period: '06/2024 – Present',
+    },
+    {
+      role: 'Secretary',
+      org: 'Tamil Mandram Club',
+      institution: 'PSG Polytechnic College, Coimbatore',
+      period: '06/2022 – 04/2024',
+    },
+    {
+      role: 'Program Executive',
+      org: 'IT Association',
+      institution: 'PSG Polytechnic College, Coimbatore',
+      period: '06/2022 – 04/2024',
+    },
   ],
 };

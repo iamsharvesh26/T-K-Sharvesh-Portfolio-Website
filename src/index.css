@@ -3,40 +3,47 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --grid-color: rgba(15, 23, 42, 0.05);
-  }
-
-  .dark {
-    --grid-color: rgba(148, 163, 184, 0.06);
+  html {
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  h1, h2, .font-serif-heading {
+    font-family: 'Source Serif 4', Georgia, serif;
   }
 }
 
-.bg-cyber-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* Editorial Section Heading matching reference underline */
+.section-heading {
+  @apply font-serif text-2xl font-semibold text-[#212529] dark:text-slate-100 pb-2 border-b border-[#dee2e6] dark:border-slate-800;
 }
 
-.glass-panel {
-  @apply bg-white/75 dark:bg-[#0d1322]/75 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 shadow-xl shadow-slate-900/5 dark:shadow-black/30;
+/* Editorial card surface */
+.editorial-card {
+  @apply bg-white dark:bg-[#0d1424] border border-[#dee2e6] dark:border-slate-800 rounded-md transition-all duration-200;
 }
 
-.text-gradient {
-  @apply bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-400 dark:from-cyan-300 dark:via-indigo-400 dark:to-emerald-300 bg-clip-text text-transparent;
+.editorial-card:hover {
+  @apply shadow-md border-[#b6d4f5] dark:border-cyan-500/40;
 }
 
-/* Custom sleek scrollbar */
+/* Continuous Marquee Ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 38s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -45,9 +52,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(13, 59, 110, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.6);
+  background: rgba(199, 80, 10, 0.6);
 }

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, KeyRound, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import { Bot, KeyRound, RotateCcw, Send, X } from 'lucide-react';
 import { getGeminiAssistantReply, getLocalAssistantReply } from '../utils/chatEngine';
 
 const QUICK_PROMPTS = [
@@ -15,7 +15,7 @@ const QUICK_PROMPTS = [
 const INITIAL_MESSAGE = {
   id: 'welcome',
   sender: 'bot',
-  text: "Hi! I'm **Sharvesh AI**. Ask me anything about K Sharvesh's **projects**, **internships**, **95.2% Diploma & awards**, **skills**, or **contact info**!",
+  text: "Hello! I'm **Sharvesh AI**. Ask me about K Sharvesh's **95.2% IT Diploma & awards**, **internships**, **projects**, **skills**, or **contact details**!",
 };
 
 function FormattedMessage({ text }) {
@@ -26,7 +26,7 @@ function FormattedMessage({ text }) {
     return parts.map((part, idx) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
-          <strong key={idx} className="font-semibold text-slate-950 dark:text-white">
+          <strong key={idx} className="font-semibold text-[#0d3b6e] dark:text-white">
             {part.slice(2, -2)}
           </strong>
         );
@@ -81,10 +81,10 @@ export default function ChatAssistant({ isOpen, setIsOpen }) {
         } catch {
           replyText = `${getLocalAssistantReply(
             query
-          )}\n\n*(Note: Live Gemini API key check failed, so I answered using the built-in resume engine.)*`;
+          )}\n\n*(Note: Live Gemini API check failed, so I answered from the built-in resume engine.)*`;
         }
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 380));
+        await new Promise((resolve) => setTimeout(resolve, 340));
         replyText = getLocalAssistantReply(query);
       }
 
@@ -102,66 +102,58 @@ export default function ChatAssistant({ isOpen, setIsOpen }) {
     sendMessage(input);
   };
 
-  const resetChat = () => {
-    setMessages([INITIAL_MESSAGE]);
-  };
-
   return (
     <>
-      {/* Floating Launcher Button */}
+      {/* Reference-style Navy Circle Launcher + Pulsing Pill Label */}
       <AnimatePresence>
         {!isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{ opacity: 0, scale: 0.85, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="fixed right-5 bottom-5 z-50 flex items-center gap-3"
+            exit={{ opacity: 0, scale: 0.85, y: 16 }}
+            className="fixed right-5 bottom-5 z-50 flex flex-col items-end gap-2"
           >
-            <button
+            <motion.button
               type="button"
               onClick={() => setIsOpen(true)}
-              className="hidden rounded-full border border-cyan-400/30 bg-white/90 px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg backdrop-blur dark:bg-slate-900/90 dark:text-slate-100 sm:inline-flex items-center gap-1.5"
+              animate={{ scale: [1, 1.03, 1] }}
+              transition={{ duration: 2.5, repeat: Infinity }}
+              className="hidden rounded-full bg-[#0d3b6e] px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg sm:inline-flex items-center gap-1.5"
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
               Ask Sharvesh AI
-            </button>
+            </motion.button>
 
             <button
               type="button"
               onClick={() => setIsOpen(true)}
-              aria-label="Open Sharvesh AI chat assistant"
-              className="group relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white shadow-2xl shadow-cyan-500/35 transition hover:scale-105 active:scale-95"
+              aria-label="Open Sharvesh AI assistant"
+              className="relative flex h-[60px] w-[60px] items-center justify-center rounded-full border-2 border-white bg-[#0d3b6e] text-white shadow-xl transition-all duration-200 hover:scale-105 hover:bg-[#c7500a]"
             >
-              <span className="absolute -inset-1 -z-10 animate-pulse rounded-2xl bg-cyan-400/30 blur-md" />
               <Bot className="h-6 w-6" />
+              <span className="absolute right-1 top-1 h-3 w-3 animate-bounce rounded-full border-2 border-white bg-[#e74c3c]" />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Chat Drawer */}
+      {/* Reference-style Popover Chat Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.aside
-            initial={{ opacity: 0, y: 24, scale: 0.94 }}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.94 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="glass-panel fixed right-4 bottom-4 z-50 flex h-[540px] max-h-[82vh] w-[calc(100vw-2rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-cyan-500/30 shadow-2xl sm:right-6 sm:bottom-6"
+            className="fixed right-4 bottom-4 z-50 flex h-[500px] max-h-[82vh] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-xl border border-[#dee2e6] bg-white shadow-2xl dark:border-slate-700 dark:bg-[#0d1424] sm:right-5 sm:bottom-5"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-200/70 bg-gradient-to-r from-cyan-500/15 via-indigo-500/10 to-transparent px-4 py-3.5 dark:border-slate-800">
+            {/* Deep Navy Header */}
+            <div className="flex items-center justify-between bg-[#0d3b6e] px-4 py-3 text-white">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-white shadow-md">
-                  <Bot className="h-5 w-5" />
-                </div>
+                <Bot className="h-5 w-5 text-amber-300" />
                 <div>
-                  <div className="flex items-center gap-1.5 font-display text-sm font-bold">
-                    Sharvesh AI
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  </div>
-                  <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                    {apiKey.trim() ? 'Gemini Live Mode' : 'Resume Knowledge Engine'}
+                  <div className="font-serif text-sm font-semibold">Sharvesh AI</div>
+                  <div className="font-mono text-[10px] text-slate-200">
+                    {apiKey.trim() ? 'Gemini Live Mode' : 'Resume Knowledge Assistant'}
                   </div>
                 </div>
               </div>
@@ -171,72 +163,58 @@ export default function ChatAssistant({ isOpen, setIsOpen }) {
                   type="button"
                   onClick={() => setShowSettings((prev) => !prev)}
                   title="Optional Gemini API Key"
-                  aria-label="Toggle API settings"
-                  className={`rounded-lg p-2 transition ${
-                    showSettings
-                      ? 'bg-cyan-500/20 text-cyan-400'
-                      : 'text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800'
-                  }`}
+                  aria-label="Toggle API key settings"
+                  className="rounded p-1.5 text-slate-200 hover:bg-white/10"
                 >
                   <KeyRound className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={resetChat}
-                  title="Reset chat"
+                  onClick={() => setMessages([INITIAL_MESSAGE])}
+                  title="Reset conversation"
                   aria-label="Reset conversation"
-                  className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-200/50 hover:text-cyan-400 dark:hover:bg-slate-800"
+                  className="rounded p-1.5 text-slate-200 hover:bg-white/10"
                 >
                   <RotateCcw className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  aria-label="Close chat assistant"
-                  className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-200/50 hover:text-rose-400 dark:hover:bg-slate-800"
+                  aria-label="Close assistant"
+                  className="rounded p-1.5 text-slate-200 hover:bg-white/10"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Optional API Key Bar */}
-            <AnimatePresence>
-              {showSettings && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden border-b border-slate-200/70 bg-slate-100/70 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/80"
-                >
-                  <label className="block font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">
-                    Optional Gemini API Key (runs 100% locally without one)
-                  </label>
-                  <input
-                    type="password"
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                    placeholder="Paste AIza... key for live LLM mode"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs outline-none focus:border-cyan-400 dark:border-slate-700 dark:bg-slate-950"
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {showSettings && (
+              <div className="border-b border-[#dee2e6] bg-[#f8f9fa] px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
+                <label className="block font-mono text-[10px] uppercase text-[#6c757d]">
+                  Optional Gemini API Key (works offline without one)
+                </label>
+                <input
+                  type="password"
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="Paste AIza... key"
+                  className="mt-1 w-full rounded border border-[#dee2e6] bg-white px-2.5 py-1 font-mono text-xs outline-none focus:border-[#005a9e] dark:border-slate-700 dark:bg-slate-950"
+                />
+              </div>
+            )}
 
-            {/* Messages Area */}
-            <div className="flex-1 space-y-3 overflow-y-auto p-4 text-xs sm:text-sm">
+            {/* Messages */}
+            <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#f8f9fa] p-3.5 text-xs sm:text-[13px] dark:bg-[#090f1d]">
               {messages.map((msg) => (
-                <motion.div
+                <div
                   key={msg.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${
+                    className={`max-w-[85%] rounded-lg px-3 py-2 ${
                       msg.sender === 'user'
-                        ? 'rounded-br-sm bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md'
-                        : 'rounded-bl-sm border border-slate-200/80 bg-slate-100/80 text-slate-700 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200'
+                        ? 'bg-[#0d3b6e] text-white'
+                        : 'border border-[#dee2e6] bg-white text-[#343a40] dark:border-slate-800 dark:bg-[#0d1424] dark:text-slate-200'
                     }`}
                   >
                     {msg.sender === 'user' ? (
@@ -245,54 +223,54 @@ export default function ChatAssistant({ isOpen, setIsOpen }) {
                       <FormattedMessage text={msg.text} />
                     )}
                   </div>
-                </motion.div>
+                </div>
               ))}
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-slate-200/80 bg-slate-100/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/90">
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.3s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:-0.15s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-400" />
+                  <div className="flex items-center gap-1 rounded-lg border border-[#dee2e6] bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-[#0d1424]">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#005a9e] [animation-delay:-0.3s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#005a9e] [animation-delay:-0.15s]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#005a9e]" />
                   </div>
                 </div>
               )}
               <div ref={bottomRef} />
             </div>
 
-            {/* Quick Suggestion Chips */}
-            <div className="flex gap-1.5 overflow-x-auto border-t border-slate-200/60 px-3 py-2 dark:border-slate-800/80">
+            {/* Light-Blue Suggestion Pills */}
+            <div className="flex gap-1.5 overflow-x-auto border-t border-[#dee2e6] bg-white px-3 py-2 dark:border-slate-800 dark:bg-[#0d1424]">
               {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="shrink-0 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium text-cyan-700 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+                  className="shrink-0 rounded-full border border-[#b6d4f5] bg-[#e7f1fb] px-2.5 py-1 text-[11px] font-medium text-[#005a9e] transition hover:bg-[#005a9e] hover:text-white dark:border-cyan-900 dark:bg-cyan-950/60 dark:text-cyan-300"
                 >
                   {prompt}
                 </button>
               ))}
             </div>
 
-            {/* Input Form */}
+            {/* Input Bar */}
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 border-t border-slate-200/70 bg-white/60 p-3 dark:border-slate-800 dark:bg-slate-950/60"
+              className="flex items-center gap-2 border-t border-[#dee2e6] bg-white p-2.5 dark:border-slate-800 dark:bg-[#0d1424]"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, skills, awards..."
-                className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs outline-none transition focus:border-cyan-400 dark:border-slate-800 dark:bg-slate-900 sm:text-sm"
+                className="flex-1 rounded border border-[#dee2e6] bg-[#f8f9fa] px-3 py-1.5 text-xs outline-none focus:border-[#005a9e] dark:border-slate-700 dark:bg-slate-900 sm:text-sm"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-md transition hover:brightness-110 disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#0d3b6e] text-white transition hover:bg-[#c7500a] disabled:opacity-40"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-3.5 w-3.5" />
               </button>
             </form>
           </motion.aside>
