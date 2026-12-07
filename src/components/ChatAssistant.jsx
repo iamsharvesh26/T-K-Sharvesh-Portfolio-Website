@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, KeyRound, RotateCcw, Send, X } from 'lucide-react';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { getGeminiAssistantReply, getLocalAssistantReply } from '../utils/chatEngine';
 
 const QUICK_PROMPTS = [
@@ -52,6 +53,7 @@ function FormattedMessage({ text }) {
 }
 
 export default function ChatAssistant({ isOpen, setIsOpen }) {
+  const { data } = usePortfolioData();
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -77,15 +79,16 @@ export default function ChatAssistant({ isOpen, setIsOpen }) {
       let replyText = '';
       if (apiKey.trim()) {
         try {
-          replyText = await getGeminiAssistantReply(query, updatedHistory, apiKey.trim());
+          replyText = await getGeminiAssistantReply(query, updatedHistory, apiKey.trim(), data);
         } catch {
           replyText = `${getLocalAssistantReply(
-            query
+            query,
+            data
           )}\n\n*(Note: Live Gemini API check failed, so I answered from the built-in resume engine.)*`;
         }
       } else {
         await new Promise((resolve) => setTimeout(resolve, 340));
-        replyText = getLocalAssistantReply(query);
+        replyText = getLocalAssistantReply(query, data);
       }
 
       setMessages((prev) => [

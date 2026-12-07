@@ -13,7 +13,7 @@ import {
   Phone,
   Terminal,
 } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import CountUp from './reactbits/CountUp';
 import DecryptedText from './reactbits/DecryptedText';
@@ -24,12 +24,13 @@ import ShinyText from './reactbits/ShinyText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
 export default function Hero({ onOpenChat }) {
+  const { data } = usePortfolioData();
   const profileLinks = [
-    { label: 'GitHub', href: resumeData.profile.github, icon: Github },
-    { label: 'LinkedIn', href: resumeData.profile.linkedin, icon: Linkedin },
-    { label: 'Tech Blog', href: resumeData.profile.blog, icon: ExternalLink },
-    { label: 'Email', href: `mailto:${resumeData.profile.email}`, icon: Mail },
-    { label: 'Phone', href: `tel:${resumeData.profile.phone}`, icon: Phone },
+    { label: 'GitHub', href: data.profile.github, icon: Github },
+    { label: 'LinkedIn', href: data.profile.linkedin, icon: Linkedin },
+    { label: 'Tech Blog', href: data.profile.blog, icon: ExternalLink },
+    { label: 'Email', href: `mailto:${data.profile.email}`, icon: Mail },
+    { label: 'Phone', href: `tel:${data.profile.phone}`, icon: Phone },
   ];
 
   const dockItems = [
@@ -104,19 +105,22 @@ export default function Hero({ onOpenChat }) {
         {/* Right Column: Editorial Bio + KPI Grid + Interest Pills + React Bits Dock */}
         <div className="flex-1 text-center md:text-left">
           <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#212529] dark:text-white sm:text-[2.25rem]">
-            <BlurText text={resumeData.profile.name} delay={70} />
+            <BlurText text={data.profile.name} delay={70} />
           </h1>
 
           <p className="mt-1 text-[15px] font-medium text-[#005a9e] dark:text-cyan-300">
-            {resumeData.profile.subtitle}
+            {data.profile.subtitle}
           </p>
 
           {/* Left-bordered Quote / Tagline Strip */}
           <div className="mt-3 border-l-[3px] border-[#c7500a] bg-[#fff8f2] py-1.5 pl-3.5 pr-3 text-left text-sm text-[#495057] dark:bg-amber-950/20 dark:text-slate-300">
-            <ShinyText text="Passionate Problem Solver" className="font-semibold text-[#212529] dark:text-white" />
+            <ShinyText
+              text={data.profile.tagline.split('|')[0]?.trim() || 'Passionate Problem Solver'}
+              className="font-semibold text-[#212529] dark:text-white"
+            />
             <span className="mx-2 text-[#adb5bd]">|</span>
             <RotatingText
-              texts={resumeData.profile.roles}
+              texts={data.profile.roles}
               className="font-medium text-[#005a9e] dark:text-cyan-300"
             />
           </div>
@@ -124,7 +128,7 @@ export default function Hero({ onOpenChat }) {
           <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs text-[#6c757d] dark:text-slate-400 md:justify-start">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-[#005a9e]" />
-              {resumeData.profile.location}
+              {data.profile.location}
             </span>
             <span>•</span>
             <span>Best Outgoing Student Awardee</span>
@@ -133,15 +137,15 @@ export default function Hero({ onOpenChat }) {
           </div>
 
           <p className="mt-4 text-[15.5px] leading-relaxed text-[#343a40] dark:text-slate-300">
-            {resumeData.profile.summary}
+            {data.profile.summary}
           </p>
           <p className="mt-3 text-[15px] leading-relaxed text-[#495057] dark:text-slate-400">
-            {resumeData.profile.secondaryBio}
+            {data.profile.secondaryBio}
           </p>
 
           {/* 4x2 KPI Stat-Chip Grid (matching reference color-coded top border cards) */}
           <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {resumeData.kpiChips.map((chip) => (
+            {data.kpiChips.map((chip) => (
               <SpotlightCard
                 key={chip.label}
                 className={`editorial-card border-t-[3px] ${chip.borderColor} px-3 py-2.5 text-left`}
@@ -169,7 +173,7 @@ export default function Hero({ onOpenChat }) {
 
           {/* Core Interest Pills */}
           <div className="mt-5 flex flex-wrap justify-center gap-1.5 md:justify-start">
-            {resumeData.interests.map((interest) => (
+            {data.interests.map((interest) => (
               <span
                 key={interest}
                 className="rounded-full border border-[#dee2e6] bg-[#f8f9fa] px-3 py-1 text-xs font-medium text-[#495057] transition hover:border-[#005a9e] hover:bg-[#e7f1fb] hover:text-[#0d3b6e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"

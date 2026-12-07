@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 
 const BADGE_STYLES = {
@@ -11,6 +11,7 @@ const BADGE_STYLES = {
 };
 
 export default function TimelineSection() {
+  const { data } = usePortfolioData();
   return (
     <section id="timeline" className="relative z-10 mx-auto max-w-[1000px] px-4 py-10 sm:px-6">
       <h2 className="section-heading">
@@ -20,7 +21,7 @@ export default function TimelineSection() {
       <div className="mt-5 overflow-hidden rounded-md border border-[#dee2e6] bg-white dark:border-slate-800 dark:bg-[#0d1424]">
         <table className="w-full border-collapse text-left text-sm">
           <tbody>
-            {resumeData.timelineByYear.map((group) => (
+            {data.timelineByYear.map((group) => (
               <FragmentGroup key={group.year} group={group} />
             ))}
           </tbody>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Award, Calendar, Cpu, Layers, X } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import RotatingText from './reactbits/RotatingText';
 import SpotlightCard from './reactbits/SpotlightCard';
 import TiltedCard from './reactbits/TiltedCard';
@@ -92,6 +92,7 @@ function ProjectVisual({ type }) {
 }
 
 export default function ProjectsSection() {
+  const { data } = usePortfolioData();
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
@@ -109,7 +110,7 @@ export default function ProjectsSection() {
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-3">
-        {resumeData.projects.map((project) => (
+        {data.projects.map((project) => (
           <TiltedCard key={project.id} rotateAmplitude={6} scaleOnHover={1.015}>
             <SpotlightCard
               spotlightColor="rgba(199, 80, 10, 0.1)"

@@ -1,7 +1,8 @@
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 
 export default function LeadershipSection() {
+  const { data } = usePortfolioData();
   return (
     <section id="leadership" className="relative z-10 mx-auto max-w-[1000px] px-4 py-10 sm:px-6">
       <h2 className="section-heading">
@@ -23,7 +24,7 @@ export default function LeadershipSection() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#f1f3f5] dark:divide-slate-800">
-            {resumeData.education.map((edu) => (
+            {data.education.map((edu) => (
               <tr
                 key={edu.id}
                 className="transition-colors hover:bg-[#f8f9fa] dark:hover:bg-slate-800/40"
@@ -63,7 +64,7 @@ export default function LeadershipSection() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#f1f3f5] dark:divide-slate-800">
-            {resumeData.leadershipRoles.map((item, idx) => (
+            {data.leadershipRoles.map((item, idx) => (
               <tr
                 key={idx}
                 className="transition-colors hover:bg-[#f8f9fa] dark:hover:bg-slate-800/40"

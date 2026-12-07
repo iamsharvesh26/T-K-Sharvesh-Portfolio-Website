@@ -1,8 +1,9 @@
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
 export default function AwardsSection() {
+  const { data } = usePortfolioData();
   return (
     <section id="awards" className="relative z-10 mx-auto max-w-[1000px] px-4 py-10 sm:px-6">
       <h2 className="section-heading">
@@ -46,9 +47,9 @@ export default function AwardsSection() {
 
       {/* Clean Award Rows */}
       <div className="mt-5 divide-y divide-[#f1f3f5] rounded-md border border-[#dee2e6] bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0d1424]">
-        {resumeData.awardsList.map((award) => (
+        {data.awardsList.map((award, idx) => (
           <div
-            key={award.title}
+            key={`${award.title}-${idx}`}
             className="flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-[#f8f9fa] dark:hover:bg-slate-800/50 sm:flex-row sm:items-baseline sm:gap-5"
           >
             <span className="w-12 shrink-0 font-mono text-xs font-semibold text-[#c7500a] dark:text-amber-400">

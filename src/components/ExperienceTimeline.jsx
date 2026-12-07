@@ -1,5 +1,5 @@
 import { Calendar, MapPin } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
@@ -16,17 +16,20 @@ const PILL_COLOR = {
 };
 
 export default function ExperienceTimeline() {
+  const { data } = usePortfolioData();
   return (
     <section id="internships" className="relative z-10 mx-auto max-w-[1000px] px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#dee2e6] pb-2 dark:border-slate-800">
         <h2 className="font-serif text-2xl font-semibold text-[#212529] dark:text-slate-100">
           <BlurText text="Internships & Industry Training" delay={55} />
         </h2>
-        <span className="font-mono text-xs text-[#868e96]">3 Completed Roles • Coimbatore</span>
+        <span className="font-mono text-xs text-[#868e96]">
+          {data.internships.length} Completed Roles • Coimbatore
+        </span>
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-3">
-        {resumeData.internships.map((item) => (
+        {data.internships.map((item) => (
           <SpotlightCard
             key={item.id}
             className={`editorial-card border-t-[3px] ${

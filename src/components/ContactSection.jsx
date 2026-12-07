@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, Github, Linkedin, Send } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import Magnet from './reactbits/Magnet';
 
-export default function ContactSection() {
+export default function ContactSection({ onOpenAdmin }) {
+  const { data } = usePortfolioData();
   const [copiedField, setCopiedField] = useState('');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -27,7 +28,7 @@ export default function ContactSection() {
     const body = encodeURIComponent(
       `From: ${formState.name} (${formState.email || 'No email provided'})\n\n${formState.message}`
     );
-    window.open(`mailto:${resumeData.profile.email}?subject=${subject}&body=${body}`, '_blank');
+    window.open(`mailto:${data.profile.email}?subject=${subject}&body=${body}`, '_blank');
     setSubmitted(true);
     setFormState({ name: '', email: '', message: '' });
     setTimeout(() => setSubmitted(false), 3500);
@@ -50,15 +51,15 @@ export default function ContactSection() {
                     Email
                   </div>
                   <a
-                    href={`mailto:${resumeData.profile.email}`}
+                    href={`mailto:${data.profile.email}`}
                     className="text-sm font-medium text-[#005a9e] hover:underline dark:text-cyan-300"
                   >
-                    {resumeData.profile.email}
+                    {data.profile.email}
                   </a>
                 </div>
                 <button
                   type="button"
-                  onClick={() => copyValue('email', resumeData.profile.email)}
+                  onClick={() => copyValue('email', data.profile.email)}
                   aria-label="Copy email"
                   className="rounded p-1.5 text-[#868e96] hover:bg-[#f1f3f5] hover:text-[#0d3b6e] dark:hover:bg-slate-800"
                 >
@@ -76,15 +77,15 @@ export default function ContactSection() {
                     Mobile
                   </div>
                   <a
-                    href={`tel:${resumeData.profile.phone}`}
+                    href={`tel:${data.profile.phone}`}
                     className="font-mono text-sm font-medium text-[#212529] hover:text-[#005a9e] dark:text-slate-100"
                   >
-                    {resumeData.profile.phone}
+                    {data.profile.phone}
                   </a>
                 </div>
                 <button
                   type="button"
-                  onClick={() => copyValue('phone', resumeData.profile.phone)}
+                  onClick={() => copyValue('phone', data.profile.phone)}
                   aria-label="Copy phone"
                   className="rounded p-1.5 text-[#868e96] hover:bg-[#f1f3f5] hover:text-[#0d3b6e] dark:hover:bg-slate-800"
                 >
@@ -101,14 +102,14 @@ export default function ContactSection() {
                   Institution &amp; Location
                 </div>
                 <div className="text-sm text-[#343a40] dark:text-slate-300">
-                  PSG College of Technology, {resumeData.profile.location}
+                  PSG College of Technology, {data.profile.location}
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2">
               <a
-                href={resumeData.profile.github}
+                href={data.profile.github}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -117,7 +118,7 @@ export default function ContactSection() {
                 GitHub
               </a>
               <a
-                href={resumeData.profile.linkedin}
+                href={data.profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -126,7 +127,7 @@ export default function ContactSection() {
                 LinkedIn
               </a>
               <a
-                href={resumeData.profile.blog}
+                href={data.profile.blog}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded border border-[#dee2e6] bg-white px-3 py-1.5 text-xs font-semibold text-[#343a40] transition hover:border-[#005a9e] hover:text-[#005a9e] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -146,7 +147,7 @@ export default function ContactSection() {
               Send a Direct Message
             </h3>
             <p className="mt-0.5 text-xs text-[#6c757d] dark:text-slate-400">
-              Composes an email directly to {resumeData.profile.email}.
+              Composes an email directly to {data.profile.email}.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -206,10 +207,23 @@ export default function ContactSection() {
       <footer className="border-t border-[#dee2e6] bg-[#f8f9fa] py-6 text-center text-xs text-[#6c757d] dark:border-slate-800 dark:bg-[#070b14] dark:text-slate-400">
         <div className="mx-auto max-w-[1000px] px-4">
           <p className="font-medium text-[#343a40] dark:text-slate-200">
-            K Sharvesh • B.E. CSE, PSG College of Technology, Coimbatore
+            {data.profile.name} • {data.profile.subtitle}
           </p>
           <p className="mt-1 font-mono text-[11px] text-[#868e96]">
             Built with React, Vite, Tailwind CSS, Framer Motion &amp; React Bits Animations
+            {onOpenAdmin && (
+              <>
+                {' '}
+                •{' '}
+                <button
+                  type="button"
+                  onClick={onOpenAdmin}
+                  className="font-semibold text-[#005a9e] underline hover:text-[#c7500a] dark:text-cyan-300"
+                >
+                  Admin Edit
+                </button>
+              </>
+            )}
           </p>
         </div>
       </footer>

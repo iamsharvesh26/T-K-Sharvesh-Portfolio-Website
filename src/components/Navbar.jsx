@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Bot, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -15,6 +15,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ isDark, toggleTheme, onOpenChat }) {
+  const { data } = usePortfolioData();
   const [activeSection, setActiveSection] = useState('about');
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -39,7 +40,7 @@ export default function Navbar({ isDark, toggleTheme, onOpenChat }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const tickerLoops = [...resumeData.tickerItems, ...resumeData.tickerItems];
+  const tickerLoops = [...(data.tickerItems || []), ...(data.tickerItems || [])];
 
   return (
     <div className="sticky top-0 z-40">
@@ -56,7 +57,7 @@ export default function Navbar({ isDark, toggleTheme, onOpenChat }) {
             href="#about"
             className="font-serif text-lg font-semibold tracking-tight text-[#0d3b6e] transition hover:text-[#c7500a] dark:text-cyan-300"
           >
-            K Sharvesh
+            {data.profile.name}
           </a>
 
           <nav className="hidden items-center gap-5 lg:flex">

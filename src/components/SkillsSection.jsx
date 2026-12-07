@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu } from 'lucide-react';
-import { resumeData } from '../data/resumeData';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import SpotlightCard from './reactbits/SpotlightCard';
 
 export default function SkillsSection({ isDark }) {
+  const { data } = usePortfolioData();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [gpioPins, setGpioPins] = useState([true, false, true, true]);
   const canvasRef = useRef(null);
 
   const visibleCategories =
     selectedCategory === 'all'
-      ? resumeData.skillCategories
-      : resumeData.skillCategories.filter((c) => c.id === selectedCategory);
+      ? data.skillCategories
+      : data.skillCategories.filter((c) => c.id === selectedCategory);
 
-  const totalSkillsCount = resumeData.skillCategories.reduce(
+  const totalSkillsCount = data.skillCategories.reduce(
     (sum, cat) => sum + cat.skills.length,
     0
   );
@@ -39,8 +40,9 @@ export default function SkillsSection({ isDark }) {
     const innerR = 54;
     let startAngle = -Math.PI / 2;
 
-    resumeData.skillCategories.forEach((cat) => {
-      const sliceAngle = (cat.share / 100) * Math.PI * 2;
+    const totalShare = data.skillCategories.reduce((s, c) => s + (c.share || 0), 0) || 100;
+    data.skillCategories.forEach((cat) => {
+      const sliceAngle = ((cat.share || 0) / totalShare) * Math.PI * 2;
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, startAngle, startAngle + sliceAngle);
       ctx.arc(cx, cy, innerR, startAngle + sliceAngle, startAngle, true);
@@ -52,7 +54,7 @@ export default function SkillsSection({ isDark }) {
       ctx.stroke();
       startAngle += sliceAngle;
     });
-  }, [isDark]);
+  }, [isDark, data.skillCategories]);
 
   const togglePin = (index) => {
     setGpioPins((prev) => prev.map((val, idx) => (idx === index ? !val : val)));
@@ -80,7 +82,7 @@ export default function SkillsSection({ isDark }) {
 
         <div className="space-y-4 md:col-span-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {resumeData.skillCategories.map((cat) => (
+            {data.skillCategories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
@@ -151,7 +153,7 @@ export default function SkillsSection({ isDark }) {
         >
           All Categories
         </button>
-        {resumeData.skillCategories.map((cat) => (
+        {data.skillCategories.map((cat) => (
           <button
             key={cat.id}
             type="button"
