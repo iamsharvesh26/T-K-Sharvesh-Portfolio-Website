@@ -19,26 +19,53 @@ export const DEFAULT_GITHUB_CONFIG = {
 };
 
 /**
+ * Verifies that the token belongs to the repository owner and has push permission.
+ */
+export async function verifyGitHubOwner({ expectedOwner, repo, token }) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+  };
+
+  const repoRes = await fetch(`https://api.github.com/repos/${expectedOwner}/${repo}`, {
+    headers,
+  });
+  if (!repoRes.ok) {
+    const err = await repoRes.json().catch(() => ({}));
+    throw new Error(err.message || `Authentication failed (HTTP ${repoRes.status})`);
+  }
+
+  const repoInfo = await repoRes.json();
+  if (!repoInfo.permissions?.push) {
+    throw new Error(
+      'Access denied: this token does not have write permission on this repository.'
+    );
+  }
+
+  // Verify token owner identity when accessible (classic & standard fine-grained PATs)
+  let user = { login: expectedOwner };
+  const userRes = await fetch('https://api.github.com/user', { headers });
+  if (userRes.ok) {
+    user = await userRes.json();
+    if (!user?.login || user.login.toLowerCase() !== expectedOwner.toLowerCase()) {
+      throw new Error(
+        `Access denied: token belongs to "${user?.login || 'unknown'}", expected "${expectedOwner}".`
+      );
+    }
+  }
+
+  return { user, repoInfo };
+}
+
+/**
  * Verifies token & repo write permission.
  */
 export async function testGitHubConnection({ owner, repo, token }) {
-  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
-    },
+  const { repoInfo } = await verifyGitHubOwner({
+    expectedOwner: owner,
+    repo,
+    token,
   });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || `GitHub API returned ${res.status}`);
-  }
-
-  const repoInfo = await res.json();
-  if (repoInfo.permissions && !repoInfo.permissions.push) {
-    throw new Error('Token is valid, but lacks write (Contents: Read & Write) permission on this repository.');
-  }
-
   return repoInfo;
 }
 

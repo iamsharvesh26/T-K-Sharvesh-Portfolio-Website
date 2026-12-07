@@ -9,6 +9,7 @@ import {
   FolderKanban,
   Github,
   KeyRound,
+  LogOut,
   Plus,
   RotateCcw,
   Save,
@@ -67,22 +68,26 @@ function TextareaField({ label, value, onChange, rows = 3 }) {
   );
 }
 
-export default function AdminPage({ onClose }) {
+export default function AdminPage({ onClose, authSession, onLogout }) {
   const { data, hasLocalDraft, saveLocalDraft, clearLocalDraft, markPublished } =
     usePortfolioData();
 
   const [draft, setDraft] = useState(() => structuredClone(data));
   const [activeTab, setActiveTab] = useState('profile');
   const [ghConfig, setGhConfig] = useState(() => {
+    let base = { ...DEFAULT_GITHUB_CONFIG, token: '', rememberToken: false };
     try {
       const saved = localStorage.getItem(GITHUB_SETTINGS_KEY);
-      if (saved) return { ...DEFAULT_GITHUB_CONFIG, ...JSON.parse(saved) };
+      if (saved) base = { ...base, ...JSON.parse(saved) };
     } catch {
       // Ignore invalid stored config
     }
-    return { ...DEFAULT_GITHUB_CONFIG, token: '', rememberToken: false };
+    if (authSession?.token) {
+      base.token = authSession.token;
+    }
+    return base;
   });
-  const [showGhPanel, setShowGhPanel] = useState(true);
+  const [showGhPanel, setShowGhPanel] = useState(false);
   const [status, setStatus] = useState(null);
   const [isPublishing, setIsPublishing] = useState(false);
 
@@ -289,6 +294,18 @@ export default function AdminPage({ onClose }) {
               <CloudUpload className="h-3.5 w-3.5" />
               {isPublishing ? 'Publishing...' : 'Publish Live to GitHub'}
             </button>
+
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                title="Sign out & lock Admin page"
+                className="inline-flex items-center gap-1.5 rounded border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900 dark:bg-slate-900 dark:text-rose-300"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                Lock
+              </button>
+            )}
           </div>
         </div>
       </header>

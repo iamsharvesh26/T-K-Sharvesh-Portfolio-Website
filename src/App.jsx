@@ -12,11 +12,28 @@ import SkillsSection from './components/SkillsSection';
 import LeadershipSection from './components/LeadershipSection';
 import ContactSection from './components/ContactSection';
 import ChatAssistant from './components/ChatAssistant';
+import AdminLogin from './components/AdminLogin';
 import AdminPage from './components/AdminPage';
+
+const ADMIN_SESSION_KEY = 'ks_portfolio_owner_session_v1';
+
+function readStoredSession() {
+  try {
+    const raw =
+      sessionStorage.getItem(ADMIN_SESSION_KEY) ||
+      localStorage.getItem(ADMIN_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.token && parsed?.username ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 function PortfolioShell() {
   const [isDark, setIsDark] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [authSession, setAuthSession] = useState(readStoredSession);
   const [isAdminOpen, setIsAdminOpen] = useState(() => {
     return (
       window.location.hash === '#admin' ||
@@ -56,8 +73,35 @@ function PortfolioShell() {
     }
   };
 
+  const handleAuthSuccess = ({ username, token, rememberDevice }) => {
+    const session = { username, token };
+    setAuthSession(session);
+    sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+    if (rememberDevice) {
+      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+    } else {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+  };
+
+  const handleLogout = () => {
+    setAuthSession(null);
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    localStorage.removeItem(ADMIN_SESSION_KEY);
+    localStorage.removeItem('ks_portfolio_gh_config_v1');
+  };
+
   if (isAdminOpen) {
-    return <AdminPage onClose={closeAdmin} />;
+    if (!authSession) {
+      return <AdminLogin onAuthenticated={handleAuthSuccess} onBack={closeAdmin} />;
+    }
+    return (
+      <AdminPage
+        onClose={closeAdmin}
+        authSession={authSession}
+        onLogout={handleLogout}
+      />
+    );
   }
 
   return (
@@ -65,7 +109,7 @@ function PortfolioShell() {
       <Aurora />
 
       {hasLocalDraft && (
-        <div className="bg-[#fff3e0] px-4 py-1.5 text-center text-xs font-medium text-[#c7500a] border-b border-[#ffe0b2]">
+        <div className="border-b border-[#ffe0b2] bg-[#fff3e0] px-4 py-1.5 text-center text-xs font-medium text-[#c7500a]">
           Local Preview Active —{' '}
           <button type="button" onClick={openAdmin} className="font-bold underline">
             Open Admin Edit Page
@@ -95,8 +139,8 @@ function PortfolioShell() {
       <button
         type="button"
         onClick={openAdmin}
-        title="Admin Edit Page"
-        aria-label="Open Admin Edit Page"
+        title="Owner Admin Login"
+        aria-label="Open Owner Admin Login"
         className="fixed left-4 bottom-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#c7500a] text-white shadow-lg transition hover:scale-105 hover:bg-[#0d3b6e]"
       >
         <Settings className="h-5 w-5" />
