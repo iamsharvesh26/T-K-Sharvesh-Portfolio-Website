@@ -4,7 +4,7 @@ import { usePortfolioData } from '../context/PortfolioDataContext';
 import BlurText from './reactbits/BlurText';
 import Magnet from './reactbits/Magnet';
 
-export default function ContactSection({ onOpenAdmin }) {
+export default function ContactSection() {
   const { data } = usePortfolioData();
   const [copiedField, setCopiedField] = useState('');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -211,19 +211,6 @@ export default function ContactSection({ onOpenAdmin }) {
           </p>
           <p className="mt-1 font-mono text-[11px] text-[#868e96]">
             Built with React, Vite, Tailwind CSS, Framer Motion &amp; React Bits Animations
-            {onOpenAdmin && (
-              <>
-                {' '}
-                •{' '}
-                <button
-                  type="button"
-                  onClick={onOpenAdmin}
-                  className="font-semibold text-[#005a9e] underline hover:text-[#c7500a] dark:text-cyan-300"
-                >
-                  Admin Edit
-                </button>
-              </>
-            )}
           </p>
         </div>
       </footer>
