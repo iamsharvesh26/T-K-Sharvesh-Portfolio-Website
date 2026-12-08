@@ -12,7 +12,7 @@ export const resumeData = {
     ],
     location: 'Coimbatore, Tamil Nadu, India',
     email: 'iamsharvesh26@gmail.com',
-    phone: '+91 9750269616',
+    phone: '+91 7397013036',
     blog: 'https://iamsharvesh26.blogspot.com',
     blogLabel: 'iamsharvesh26.blogspot.com',
     linkedin: 'https://linkedin.com/iamsharvesh26',
